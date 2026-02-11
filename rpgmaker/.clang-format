@@ -1,0 +1,21 @@
+---
+# Project-wide C/C++ formatting rules (IDE-independent)
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Widely used practical defaults
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+
+# Keep includes stable and readable
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+
+# Prefer modern, compact control-flow formatting
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+...
