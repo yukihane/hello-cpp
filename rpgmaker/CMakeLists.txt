@@ -5,10 +5,9 @@ project(MzWasmProject LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(damage_engine calc.cpp)
+add_executable(${PROJECT_NAME} calc.cpp)
 
 # Emscripten向けの設定：JSから呼び出せるようにエクスポート
-set_target_properties(damage_engine PROPERTIES
-        LINK_FLAGS "-s EXPORTED_FUNCTIONS=['_add_numbers'] -s EXPORTED_RUNTIME_METHODS=['ccall','cwrap'] --no-entry"
-        SUFFIX ".js"
-)
+set_target_properties(${PROJECT_NAME} PROPERTIES
+        LINK_FLAGS "-s WASM=1 -s EXPORTED_FUNCTIONS=['_add_numbers'] -s MODULARIZE=1 -s EXPORT_NAME='createMyModule' --no-entry"
+        SUFFIX ".js")
