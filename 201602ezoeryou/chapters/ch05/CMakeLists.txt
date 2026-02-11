@@ -1,0 +1,6 @@
+
+add_executable(ch05_equals_string equals_string.cpp)
+configure_chapter_target(ch05_equals_string)
+
+add_executable(ch05_equals_bun equals_bun.cpp)
+configure_chapter_target(ch05_equals_bun)
