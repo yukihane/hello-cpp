@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(${PROJECT_NAME} calc.cpp)
 
 # Emscripten向けの設定：JSから呼び出せるようにエクスポート
+# -s MIN_NODE_VERSION=141200 を追加して、現在のMZの環境を許容させる
 set_target_properties(${PROJECT_NAME} PROPERTIES
-        LINK_FLAGS "-s WASM=1 -s EXPORTED_FUNCTIONS=['_add_numbers'] -s MODULARIZE=1 -s EXPORT_NAME='createMyModule' --no-entry"
+        LINK_FLAGS "-s WASM=1 -s EXPORTED_FUNCTIONS=['_add_numbers'] -s MODULARIZE=1 -s EXPORT_NAME='createMyModule' -s MIN_NODE_VERSION=141200 --no-entry"
         SUFFIX ".js")
