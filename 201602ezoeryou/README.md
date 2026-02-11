@@ -2,6 +2,20 @@
 
 このディレクトリは、<https://ezoeryou.github.io/cpp-intro/> を使って C++ を学習するための作業場所です。
 
+## 今すぐ始める手順
+
+1. CLion でこのディレクトリ (`201602ezoeryou`) を開く
+2. CMake を reload する
+3. Run Configuration で `ch01_hello` を選んで実行する
+4. `chapters/ch01/hello.cpp` を編集して動作確認する
+
+## 現在の構成
+
+- `CMakeLists.txt` (ルート)
+- `chapters/CMakeLists.txt`
+- `chapters/ch01/CMakeLists.txt`
+- `chapters/ch01/hello.cpp`
+
 ## コードフォーマット方針
 
 - フォーマッタ: `clang-format`
